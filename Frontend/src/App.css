@@ -1,0 +1,207 @@
+:root {
+  --bg-main: #0b0f14;
+  --bg-secondary: #111827;
+  --bg-card: #0f172a;
+
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+
+  --accent-start: #7c3aed;
+  --accent-end: #2563eb;
+
+  --border-color: #1f2933;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ───────────────── Sidebar ───────────────── */
+
+.sidebar {
+  position: relative;
+  width: 260px;
+  background-image: linear-gradient(to top right, #000000, #1d1e20);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: white;
+  padding: 16px;
+  transition: width 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid rgba(152, 152, 152, 0.28);
+}
+
+/* content stays above glass */
+.sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar.collapsed {
+  width: 64px;
+}
+
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  align-self: flex-end;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: larger;
+}
+
+.sidebar nav {
+  margin-top: 24px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.side-menu-btn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0px;
+  font-weight: 600;
+}
+
+.side-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ───────────────── Main Layout ───────────────── */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-image: linear-gradient(to bottom left, #000000, #212121);
+}
+
+/* Header */
+
+.header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header span {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Content */
+
+.content {
+  flex: 1;
+  border: 2px solid rgba(255, 255, 255, 0.099);
+  border-left: none;
+  border-top: none;
+  /* padding: 48px 24px; */
+  text-align: center;
+  overflow: hidden;
+}
+
+.content h1 {
+  font-size: 28px;
+  margin-bottom: 32px;
+}
+
+/* ───────────────── Chat Input ───────────────── */
+
+.chat-input {
+  display: flex;
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 18px;
+  background-color: #303030;
+}
+
+.chat-input form{
+  flex: 1;
+  display: flex;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 20px;
+  font-size: medium;
+  border-radius: 18px;
+  border: none;
+  background-color: #303030;
+  color: var(--text-primary);
+}
+
+.chat-input input:focus {
+  outline: none;
+  box-shadow: none;
+  border: none; /* optional */
+}
+
+
+.chat-input input::placeholder {
+  color: var(--text-secondary);
+}
+.chat-here{
+  height: 85%;
+  border: 2px solid rgba(210, 180, 140, 0);
+}
+
+.input-contaier{
+  height: 15%;
+  display: flex;
+  justify-content: center;
+  /* border: 2px solid wheat; */
+  align-items: center;
+}
+
+.send-btn{
+  padding: 0 18px;
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+  border-left: 1px solid red;
+  z-index: 999;
+  background-color: #303030;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: larger;
+}
